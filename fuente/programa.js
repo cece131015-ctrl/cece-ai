@@ -1,7 +1,7 @@
 "use strict";
 const CECEHUB_PY = "@@CECEHUB_PY@@";
 // Versión de Cece AI (año.mes.día de la entrega): sale en Configuración → General para saber qué copia tienes
-const VERSION_CECE = "2026.11.21";
+const VERSION_CECE = "2026.12.14";
 const CECEHUB_VERSION = "2.1.2";
 const HTML_INICIAL = (() => {
     try {
@@ -253,7 +253,7 @@ const PROVEEDORES = {
     tipo: "chat",
     fmt: "responses",
     base: "https://api.openai.com/v1",
-    modelos: ["gpt-6.2-astra", "gpt-6.2"],
+    modelos: ["gpt-6.3-astra", "gpt-6.3"],
     h: ["buscar", "leer", "codigo"],
     vista: !0,
     pdf: !0,
@@ -346,8 +346,8 @@ const capacidad = (e, t) => {
   nombreProv = (e) => (PROVEEDORES[e] && PROVEEDORES[e].nombre) || e,
   NOMBRE_MODELO = {
     "claude-fable-5-2": "Motor Enterprise",
-    "gpt-6.2-astra": "Motor Astra",
-    "gpt-6.2": "Motor Sol",
+    "gpt-6.3-astra": "Motor Astra",
+    "gpt-6.3": "Motor Sol",
     "kimi-k3.1-pro": "Motor Max",
     "kimi-k2.7-code": "Motor Ultra Code",
     "deepseek-flash": "Motor Turbo",
@@ -364,8 +364,8 @@ const capacidad = (e, t) => {
   },
   PRECIOS_MODELO = {
     "claude-fable-5-2": [8, 40],
-    "gpt-6.2-astra": [10, 50],
-    "gpt-6.2": [10, 50],
+    "gpt-6.3-astra": [10, 50],
+    "gpt-6.3": [10, 50],
     "kimi-k3.1-pro": [3, 15],
     "kimi-k2.7-code": [0.95, 4],
     "kimi-k2.7-code-highspeed": [1.9, 8],
@@ -386,9 +386,9 @@ const capacidad = (e, t) => {
       motores: [
         "anthropic:claude-fable-5-2",
         "gemini:gemini-4-carbon",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "moonshot:kimi-k3.1-pro",
-        "openai:gpt-6.2",
+        "openai:gpt-6.3",
       ],
     },
     {
@@ -400,7 +400,7 @@ const capacidad = (e, t) => {
       motores: [
         "anthropic:claude-fable-5-2",
         "moonshot:kimi-k3.1-pro",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "deepseek:deepseek-flash",
         "groq:openai/gpt-oss-120b",
       ],
@@ -416,7 +416,7 @@ const capacidad = (e, t) => {
       motores: [
         "gemini:gemini-4-carbon",
         "anthropic:claude-fable-5-2",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "moonshot:kimi-k3.1-pro",
         "deepseek:deepseek-flash",
         "groq:openai/gpt-oss-120b",
@@ -429,7 +429,7 @@ const capacidad = (e, t) => {
       color: "#a8c4ff",
       neon: "#3d8bff",
       motores: [
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "anthropic:claude-fable-5-2",
         "moonshot:kimi-k3.1-pro",
         "deepseek:deepseek-flash",
@@ -444,9 +444,9 @@ const capacidad = (e, t) => {
       neon: "#ffbf00",
       insignia: ["badge-new", "☀️ Sol"],
       motores: [
-        "openai:gpt-6.2",
+        "openai:gpt-6.3",
         "anthropic:claude-fable-5-2",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "moonshot:kimi-k3.1-pro",
         "deepseek:deepseek-flash",
         "groq:openai/gpt-oss-120b",
@@ -486,7 +486,7 @@ const capacidad = (e, t) => {
       motores: [
         "moonshot:kimi-k3.1-pro",
         "anthropic:claude-fable-5-2",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "deepseek:deepseek-flash",
         "groq:openai/gpt-oss-120b",
       ],
@@ -502,7 +502,7 @@ const capacidad = (e, t) => {
       motores: [
         "moonshot:kimi-k2.7-code",
         "anthropic:claude-fable-5-2",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "moonshot:kimi-k3.1-pro",
         "deepseek:deepseek-flash",
         "groq:openai/gpt-oss-120b",
@@ -517,7 +517,7 @@ const capacidad = (e, t) => {
       motores: [
         "deepseek:deepseek-flash",
         "moonshot:kimi-k3.1-pro",
-        "openai:gpt-6.2-astra",
+        "openai:gpt-6.3-astra",
         "anthropic:claude-fable-5-2",
         "groq:openai/gpt-oss-120b",
       ],
@@ -2748,7 +2748,7 @@ function separarThink(e) {
   };
 }
 // Cuando un modelo da «no existe» (404), Cece pide a su proveedor la lista de modelos de la cuenta y usa el ID que
-// empieza igual (p. ej. «gpt-6.2-astra» → «gpt-6.2-astra-2026-11-01»). Si no hay ninguno parecido, enseña los que sí tiene.
+// empieza igual (p. ej. «gpt-6.3-astra» → «gpt-6.3-astra-2026-11-01»). Si no hay ninguno parecido, enseña los que sí tiene.
 const IDS_DE_CUENTA = new Map();
 // Proveedores cuya clave ha dado «no válida» en esta página: no se les vuelve a llamar (hasta recargar).
 const PROVEEDORES_CLAVE_MALA = new Set();

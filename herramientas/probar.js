@@ -1043,14 +1043,14 @@ prueba("Cece Pro (pipeline): los archivos del equipo pasan entre pasos y llegan 
 });
 
 prueba("Cece Sol es una parte de Cece Pro (reparto de 5 y motor propio)", async (nav) => {
-  // Con solo la clave de OpenAI, las partes de Cece Pro se quedan en dos motores distintos: Astra (gpt-6.2-astra) y el
-  // nuevo Sol (gpt-6.2). Si Sol no estuviera dentro de Cece Pro, el relevo tendría un solo motor.
+  // Con solo la clave de OpenAI, las partes de Cece Pro se quedan en dos motores distintos: Astra (gpt-6.3-astra) y el
+  // nuevo Sol (gpt-6.3). Si Sol no estuviera dentro de Cece Pro, el relevo tendría un solo motor.
   const { pagina, errores, ctx } = await nuevaPagina(nav, conClaves({ astra: "sk-sol" }), {
     almacen: { cece_ajustes: { modelo: "cece-pro", relevo: true } },
     ia: {
       "api.openai.com/v1/responses": ({ cuerpo }) => ({
         cuerpo: sse([
-          { type: "response.output_text.delta", delta: /"gpt-6\.2"/.test(JSON.stringify(cuerpo)) ? "Soy Sol." : "Soy Astra." },
+          { type: "response.output_text.delta", delta: /"gpt-6\.3"/.test(JSON.stringify(cuerpo)) ? "Soy Sol." : "Soy Astra." },
           { type: "response.completed", response: { output: [] } },
         ]),
       }),
@@ -2546,24 +2546,24 @@ prueba("modelo que no existe (404): Cece busca el ID que sí tiene la cuenta y r
     ia: {
       "api.openai.com/v1/models": () => ({
         tipo: "application/json",
-        cuerpo: JSON.stringify({ data: [{ id: "gpt-6.2" }, { id: "gpt-6.2-astra-2026-11-01" }, { id: "gpt-6.2-astra-mini" }] }),
+        cuerpo: JSON.stringify({ data: [{ id: "gpt-6.3" }, { id: "gpt-6.3-astra-2026-11-01" }, { id: "gpt-6.3-astra-mini" }] }),
       }),
       "api.openai.com/v1/responses": ({ cuerpo }) => {
         intentos.push(cuerpo.model);
-        if (cuerpo.model === "gpt-6.2-astra")
-          return { status: 404, tipo: "application/json", cuerpo: '{"error":{"message":"The model `gpt-6.2-astra` does not exist"}}' };
+        if (cuerpo.model === "gpt-6.3-astra")
+          return { status: 404, tipo: "application/json", cuerpo: '{"error":{"message":"The model `gpt-6.3-astra` does not exist"}}' };
         return { cuerpo: sse([{ type: "response.output_text.delta", delta: "Hola de Astra con su ID." }, { type: "response.completed", response: { output: [] } }]) };
       },
     },
   });
   await escribirYEnviar(pagina, "/astra hola");
   const r = await ultimaRespuesta(pagina, 20000);
-  igual(intentos.join(" > "), "gpt-6.2-astra > gpt-6.2-astra-2026-11-01", "intentos: " + intentos.join(" > "));
+  igual(intentos.join(" > "), "gpt-6.3-astra > gpt-6.3-astra-2026-11-01", "intentos: " + intentos.join(" > "));
   cierto(/Hola de Astra con su ID/.test(r.texto), "no respondió con el ID encontrado: " + r.texto);
   // la siguiente vez ya va directo al ID bueno
   await escribirYEnviar(pagina, "otra vez");
   await ultimaRespuesta(pagina, 20000);
-  igual(intentos[intentos.length - 1], "gpt-6.2-astra-2026-11-01", "no recordó el ID encontrado");
+  igual(intentos[intentos.length - 1], "gpt-6.3-astra-2026-11-01", "no recordó el ID encontrado");
   igual(errores.length, 0, "errores: " + errores.join(" | "));
   await ctx.close();
 });
@@ -2571,18 +2571,18 @@ prueba("modelo que no existe (404): Cece busca el ID que sí tiene la cuenta y r
 prueba("modelo que no existe y la cuenta no tiene ninguno parecido: el aviso dice qué modelos sí tiene", async (nav) => {
   const { pagina, errores, ctx } = await nuevaPagina(nav, conClaves({ astra: "sk-astra" }), {
     ia: {
-      "api.openai.com/v1/models": () => ({ tipo: "application/json", cuerpo: JSON.stringify({ data: [{ id: "gpt-6.2" }, { id: "gpt-6.2-mini" }] }) }),
+      "api.openai.com/v1/models": () => ({ tipo: "application/json", cuerpo: JSON.stringify({ data: [{ id: "gpt-6.3" }, { id: "gpt-6.3-mini" }] }) }),
       "api.openai.com/v1/responses": () => ({ status: 404, tipo: "application/json", cuerpo: '{"error":{"message":"The model does not exist"}}' }),
     },
   });
   await escribirYEnviar(pagina, "/astra hola");
   const r = await ultimaRespuesta(pagina, 20000);
-  cierto(/Tu cuenta tiene estos modelos de Motor Astra: gpt-6\.2, gpt-6\.2-mini/.test(r.texto), "no enseña los modelos de la cuenta: " + r.texto);
+  cierto(/Tu cuenta tiene estos modelos de Motor Astra: gpt-6\.3, gpt-6\.3-mini/.test(r.texto), "no enseña los modelos de la cuenta: " + r.texto);
   igual(errores.length, 0, "errores: " + errores.join(" | "));
   await ctx.close();
 });
 
-prueba("Motor Astra usa gpt-6.2-astra (el modelo viejo ya no está en la lista)", async (nav) => {
+prueba("Motor Astra usa gpt-6.3-astra (el modelo viejo ya no está en la lista)", async (nav) => {
   let cuerpo = null;
   const { pagina, errores, ctx } = await nuevaPagina(nav, conClaves({ astra: "sk" }), {
     ia: {
@@ -2594,13 +2594,13 @@ prueba("Motor Astra usa gpt-6.2-astra (el modelo viejo ya no está en la lista)"
   });
   await escribirYEnviar(pagina, "/astra hola");
   await ultimaRespuesta(pagina);
-  igual(cuerpo && cuerpo.model, "gpt-6.2-astra", "Astra no usó gpt-6.2-astra: " + JSON.stringify(cuerpo && cuerpo.model));
-  igual(await pagina.evaluate(() => PROVEEDORES.openai.modelos.join()), "gpt-6.2-astra,gpt-6.2", "modelos de OpenAI en la tabla");
+  igual(cuerpo && cuerpo.model, "gpt-6.3-astra", "Astra no usó gpt-6.3-astra: " + JSON.stringify(cuerpo && cuerpo.model));
+  igual(await pagina.evaluate(() => PROVEEDORES.openai.modelos.join()), "gpt-6.3-astra,gpt-6.3", "modelos de OpenAI en la tabla");
   igual(errores.length, 0, "errores: " + errores.join(" | "));
   await ctx.close();
 });
 
-prueba("Cece Sol (modelo nuevo): /sol usa gpt-6.2 por la API Responses y responde", async (nav) => {
+prueba("Cece Sol (modelo nuevo): /sol usa gpt-6.3 por la API Responses y responde", async (nav) => {
   let cuerpo = null;
   const { pagina, errores, ctx } = await nuevaPagina(nav, conClaves({ astra: "sk" }), {
     ia: {
@@ -2620,7 +2620,7 @@ prueba("Cece Sol (modelo nuevo): /sol usa gpt-6.2 por la API Responses y respond
   const r = await ultimaRespuesta(pagina);
   cierto(/Hola, soy Cece Sol\./.test(r.texto), r.texto);
   cierto(/Motor Sol/.test(r.pie), r.pie);
-  igual(cuerpo && cuerpo.model, "gpt-6.2", "no usó gpt-6.2: " + JSON.stringify(cuerpo && cuerpo.model));
+  igual(cuerpo && cuerpo.model, "gpt-6.3", "no usó gpt-6.3: " + JSON.stringify(cuerpo && cuerpo.model));
   igual(await pagina.evaluate(() => S.modelo), "cece-sol");
   igual(errores.length, 0, "errores: " + errores.join(" | "));
   await ctx.close();

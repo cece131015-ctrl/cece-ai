@@ -1,5 +1,14 @@
 # Informe de depuración
 
+## 14 de diciembre de 2026 — OpenAI: gpt-6.3 para Sol y gpt-6.3-astra para Astra
+
+- **Cece Sol** pasa de `gpt-6.2` a `gpt-6.3`.
+- **Motor Astra** pasa de `gpt-6.2-astra` a `gpt-6.3-astra`.
+- Los precios de la tabla no cambian (10 $/50 $): no tengo los de estos modelos.
+- Si el ID no existe en tu cuenta, Cece busca el más parecido de la lista de la cuenta (ver el cambio anterior) o te
+  enseña los modelos que sí tiene.
+- Versión 2026.12.14. Batería completa: 104 de 104.
+
 ## 21 de noviembre de 2026 — Cece Argon pasa a ser Cece Carbon
 
 - El modelo **Cece Argon** se llama **Cece Carbon** (`cece-carbon`): en el menú, en la barrita de estado, en su
